@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pet Adoption & Rescue 🐾</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ========== NAVIGATION BAR ========== -->
+  <nav class="navbar">
+    <div class="nav-logo">🐾 PawsHome</div>
+    <ul class="nav-links">
+      <li><a href="#home" onclick="showSection('home')">🏠 Home</a></li>
+      <li><a href="#pets" onclick="showSection('pets')">🐶 Pets</a></li>
+      <li><a href="#report" onclick="showSection('report')">📍 Report Stray</a></li>
+      <li><a href="#myreports" onclick="showSection('myreports')">📋 My Reports</a></li>
+      <li><a href="#mypets" onclick="showSection('mypets')">💕 My Pets</a></li>
+      <li><a href="#care" onclick="showSection('care')">🌿 Pet Care</a></li>
+    </ul>
+  </nav>
+
+  <!-- ========== HOME SECTION ========== -->
+  <section id="home" class="section active">
+    <div class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-tag">🌸 Give love, get love back</p>
+        <h1>Pet Adoption &amp;<br/>Rescue System 🐾</h1>
+        <p class="hero-sub">
+          Every pet deserves a warm home and a full heart.<br/>
+          Find your forever friend today — they're already waiting for you. 🐱🐶
+        </p>
+        <button class="btn-main" onclick="showSection('pets')">Meet the Pets 💕</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">🐾 <strong>12+</strong><span>Pets Available</span></div>
+      <div class="stat-card">💕 <strong>200+</strong><span>Happy Adoptions</span></div>
+      <div class="stat-card">📍 <strong>50+</strong><span>Strays Rescued</span></div>
+    </div>
+
+    <div class="home-message">
+      <h2>Why Adopt? 🥺</h2>
+      <p>
+        Millions of animals are waiting in shelters for someone just like you.
+        When you adopt, you don't just save <em>one</em> life — you make room for another to be rescued.
+        It's not just about giving them a home. It's about finding your person. 🐾✨
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== PETS SECTION ========== -->
+  <section id="pets" class="section">
+    <div class="section-header">
+      <h2>Meet Our Furry Friends 🐶🐱</h2>
+      <p>They've been waiting for you. Will you be their human? 🥹</p>
+    </div>
+    <div class="pet-grid" id="petGrid"></div>
+  </section>
+
+  <!-- ========== MULTI-STEP ADOPTION MODAL ========== -->
+  <div id="adoptionModal" class="modal-overlay" onclick="closeAdoptionModal(event)">
+    <div class="modal-box">
+
+      <!-- Progress Stepper -->
+      <div class="stepper">
+        <div class="step-dot active" id="dot1">1</div>
+        <div class="step-line" id="line1"></div>
+        <div class="step-dot" id="dot2">2</div>
+        <div class="step-line" id="line2"></div>
+        <div class="step-dot" id="dot3">3</div>
+        <div class="step-line" id="line3"></div>
+        <div class="step-dot" id="dot4">4</div>
+      </div>
+      <div class="stepper-labels">
+        <span>Pet Info</span><span>Your Info</span><span>Confirm</span><span>Done!</span>
+      </div>
+
+      <!-- STEP 1: Pet Details -->
+      <div id="adoptStep1" class="adopt-step active-step">
+        <div id="stepPetPreview" class="step-emoji"></div>
+        <h3 id="stepPetName" class="step-pet-name"></h3>
+        <div id="petDetailGrid" class="detail-grid"></div>
+        <div id="petPersonality"></div>
+        <div class="step-nav">
+          <button class="btn-ghost" onclick="closeAdoptionModal()">✕ Cancel</button>
+          <button class="btn-main" onclick="goToStep(2)">Next — Fill Form →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Adopter Form -->
+      <div id="adoptStep2" class="adopt-step">
+        <h3 class="step-title">Tell us about yourself 🏡</h3>
+        <p class="step-sub">We'd love to know who will be caring for <span class="form-pet-name"></span>!</p>
+        <div class="modal-form">
+          <div class="form-group">
+            <label>👤 Full Name *</label>
+            <input type="text" id="adopter_name" placeholder="Your full name"/>
+          </div>
+          <div class="form-group">
+            <label>📧 Email Address *</label>
+            <input type="email" id="adopter_email" placeholder="you@example.com"/>
+          </div>
+          <div class="form-group">
+            <label>📞 Phone Number *</label>
+            <input type="tel" id="adopter_phone" placeholder="+91 XXXXX XXXXX"/>
+          </div>
+          <div class="form-group">
+            <label>🏠 Home Type *</label>
+            <select id="adopter_home">
+              <option value="">— Select home type —</option>
+              <option value="Apartment">🏢 Apartment</option>
+              <option value="House with garden">🌿 House with Garden</option>
+              <option value="House without garden">🏡 House without Garden</option>
+              <option value="Studio">🪴 Studio Flat</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>💬 Why do you want to adopt <span class="form-pet-name"></span>? *</label>
+            <textarea id="adopter_reason" placeholder="Share a little about your life and why you'd be a perfect match..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>🐾 Do you have other pets at home?</label>
+            <input type="text" id="adopter_otherpets" placeholder="e.g. One senior cat, no dogs"/>
+          </div>
+        </div>
+        <div class="step-nav">
+          <button class="btn-ghost" onclick="goToStep(1)">← Back</button>
+          <button class="btn-main" onclick="goToStep(3)">Review & Confirm →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Confirm -->
+      <div id="adoptStep3" class="adopt-step">
+        <h3 class="step-title">Review your application 🥺</h3>
+        <p class="step-sub">Everything look right? Double check before submitting!</p>
+        <div id="confirmCard" class="confirm-card"></div>
+        <label class="terms-label">
+          <input type="checkbox" id="termsCheck"/>
+          I agree to provide a loving, safe forever home 💕
+        </label>
+        <div class="step-nav">
+          <button class="btn-ghost" onclick="goToStep(2)">← Edit</button>
+          <button class="btn-main" onclick="finaliseAdoption()">✅ Confirm Adoption!</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Success -->
+      <div id="adoptStep4" class="adopt-step">
+        <div class="success-anim">🎊</div>
+        <h3 class="step-title">Adoption Successful! 🐾💕</h3>
+        <p class="step-sub" id="successMsg"></p>
+        <p style="color:var(--text-soft); font-size:0.92rem; margin-top:12px;">Our team will contact you within 24 hours to arrange the meet-and-greet!</p>
+        <div class="step-nav" style="justify-content:center;">
+          <button class="btn-main" onclick="closeAdoptionModal(); showSection('mypets')">💕 View My Pets</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== REPORT STRAY SECTION ========== -->
+  <section id="report" class="section">
+    <div class="section-header">
+      <h2>Report a Stray 📍</h2>
+      <p>Spotted a stray animal? Let us know and we'll help them find safety 🐾</p>
+    </div>
+    <div class="form-card">
+      <div class="form-group">
+        <label>📍 Location *</label>
+        <input type="text" id="strayLocation" placeholder="e.g. Near City Park, Main Street..."/>
+      </div>
+      <div class="form-group">
+        <label>🐾 Animal Type *</label>
+        <select id="strayType">
+          <option value="">— Select animal —</option>
+          <option value="Dog">🐶 Dog</option>
+          <option value="Cat">🐱 Cat</option>
+          <option value="Bird">🐦 Bird</option>
+          <option value="Rabbit">🐰 Rabbit</option>
+          <option value="Other">🐾 Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>💛 Condition *</label>
+        <select id="strayCondition">
+          <option value="">— Select condition —</option>
+          <option value="Healthy">✅ Healthy / Normal</option>
+          <option value="Injured">🩹 Injured</option>
+          <option value="Malnourished">😢 Hungry / Malnourished</option>
+          <option value="Sick">🤒 Appears Sick</option>
+          <option value="Aggressive">⚠️ Aggressive</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>📝 Description *</label>
+        <textarea id="strayDesc" placeholder="Describe the animal — colour, size, behaviour, approximate number..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>📞 Your Contact (Optional)</label>
+        <input type="text" id="strayContact" placeholder="Phone or email so we can update you"/>
+      </div>
+      <button class="btn-main" onclick="reportStray()">Submit Report 🐾</button>
+    </div>
+  </section>
+
+  <!-- ========== MY REPORTS SECTION ========== -->
+  <section id="myreports" class="section">
+    <div class="section-header">
+      <h2>My Stray Reports 📋</h2>
+      <p>Track the status of every stray you've reported 🐾</p>
+    </div>
+    <div id="reportsList"></div>
+  </section>
+
+  <!-- ========== MY PETS SECTION ========== -->
+  <section id="mypets" class="section">
+    <div class="section-header">
+      <h2>My Adopted Pets 💕</h2>
+      <p>Your little family is growing! 🏡</p>
+    </div>
+    <div class="pet-grid" id="myPetGrid">
+      <p class="empty-msg" id="emptyMsg">You haven't adopted anyone yet 🥺<br/>Go check out our pets!</p>
+    </div>
+  </section>
+
+  <!-- ========== PET CARE SECTION ========== -->
+  <section id="care" class="section">
+    <div class="section-header">
+      <h2>Pet Care Centre 🌿</h2>
+      <p>Everything you need to keep your furry friend happy and healthy 💛</p>
+    </div>
+
+    <!-- Main care tiles grid -->
+    <div class="care-grid" id="careGrid">
+      <div class="care-card care-clickable" onclick="openCareDetail('feeding')">
+        <div class="care-icon">🍽️</div>
+        <h3>Feeding Guide</h3>
+        <p>Schedules, portion sizes, safe & toxic foods for dogs, cats & more.</p>
+        <span class="care-link">Explore →</span>
+      </div>
+      <div class="care-card care-clickable" onclick="openCareDetail('medical')">
+        <div class="care-icon">💉</div>
+        <h3>Medical Care & Vaccines</h3>
+        <p>Full vaccination records, health checklists, and warning signs to watch for.</p>
+        <span class="care-link">Explore →</span>
+      </div>
+      <div class="care-card care-clickable" onclick="openCareDetail('grooming')">
+        <div class="care-icon">🛁</div>
+        <h3>Grooming & Hygiene</h3>
+        <p>Bathing schedules, brushing tips, nail care, and dental hygiene.</p>
+        <span class="care-link">Explore →</span>
+      </div>
+      <div class="care-card care-clickable" onclick="openCareDetail('exercise')">
+        <div class="care-icon">🎾</div>
+        <h3>Exercise & Play</h3>
+        <p>Breed-based exercise requirements, best toys, and mental enrichment activities.</p>
+        <span class="care-link">Explore →</span>
+      </div>
+      <div class="care-card care-clickable" onclick="openCareDetail('behaviour')">
+        <div class="care-icon">🧠</div>
+        <h3>Behaviour & Training</h3>
+        <p>Basic commands, solving common problems, and positive reinforcement tips.</p>
+        <span class="care-link">Explore →</span>
+      </div>
+      <div class="care-card care-clickable" onclick="openCareDetail('emergency')">
+        <div class="care-icon">🚨</div>
+        <h3>Emergency & First Aid</h3>
+        <p>When to call the vet, basic first aid steps, and kit essentials.</p>
+        <span class="care-link">Explore →</span>
+      </div>
+    </div>
+
+    <!-- Detailed view panel (hidden by default) -->
+    <div id="careDetailPanel" style="display:none;">
+      <button class="btn-ghost back-btn" onclick="closeCareDetail()">← Back to Pet Care</button>
+      <div id="careDetailContent"></div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <p>Made with 💕 for every animal waiting for a home 🐾</p>
+    <p style="font-size:0.8rem; opacity:0.6;">PawsHome Adoption System © 2024</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
